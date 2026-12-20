@@ -1,0 +1,56 @@
+<!doctype html><html lang="uk"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Хвиля · Аудіолабораторія</title>
+<link rel="stylesheet" href="style.css">
+<header><div class="row"><b class="brand"><svg width="35" height="32" viewBox="0 0 35 32" fill="none" stroke="#08756e" stroke-width="4" stroke-linecap="round"><path d="M3 13v6M10 7v18M17 2v28M24 8v16M31 12v8"/></svg> Хвиля</b><nav><button class="active">Студія</button><button>Конвертування</button><button>Голосове меню</button></nav><small>ММС &nbsp; / &nbsp; ПЗ 02</small></div></header>
+<main>
+<section>
+<div class="row"><h1>Звукова доріжка</h1><label class="button">Відкрити аудіо ↑<input id="load" type="file" accept="audio/*"></label></div>
+<article class="player">
+<div class="row"><strong id="track">Мелодія</strong><span id="info"></span></div>
+<canvas id="wave" width="1900" height="280" aria-label="Форма сигналу"></canvas>
+<div class="row"><button id="play">▶ Відтворити</button><span id="clock">0:00</span><input type="range" id="seek" aria-label="Позиція" min="0" max="1" step=".001" value="0"><span id="end">0:08</span></div>
+</article>
+<div class="grid">
+<article><div class="row"><h2>Панорама</h2><output id="panVal"></output></div>
+<input type="range" id="pan" min="-100" max="100" value="0" aria-label="Панорама">
+<div class="row" id="presets"><button>Лівий</button><button>Центр</button><button>Правий</button></div>
+<button id="sweep" class="wide">Перетікання зліва направо · 4 с →</button></article>
+<article><div class="row"><h2>Гучність</h2><output id="volVal"></output></div>
+<input type="range" id="vol" min="0" max="100" value="45" aria-label="Гучність">
+<h3>Тестові записи</h3>
+<div id="tracks" class="row"><button>Мелодія</button><button>Мовлення</button><button>Шум</button></div>
+</article></div>
+<p id="studioNote">Зміни діють лише під час прослуховування. Для перевірки панорами скористайтеся стереонавушниками.</p>
+</section>
+<section hidden>
+<div class="row"><h1>Конвертування</h1><label class="button">Додати файли ↑<input id="batch" type="file" accept="audio/*" multiple></label></div>
+<article>
+<div class="row settings"><label>Формат<select id="fmt"><option value="flac">FLAC · без втрат</option><option value="mp3">MP3 · LAME</option><option value="wav">WAV · PCM 16</option><option value="m4a">M4A · AAC</option><option value="opus">Ogg · Opus</option></select></label>
+<label>Бітрейт<select id="rate"><option>64</option><option>96</option><option selected>128</option><option>192</option></select></label>
+<button id="demo">Три зразки</button><button id="clear">Очистити</button><button class="button" id="go">Конвертувати</button></div>
+<p>Вихідний сигнал — 48 кГц, стерео. Бітрейт у кбіт/с. До 12 файлів по 25 МіБ, тривалість кожного до 5 хв.</p>
+</article>
+<article><div class="row"><h2>Черга файлів</h2><output id="progress">0 файлів</output></div>
+<div class="scroll"><table><thead><tr><th>Запис</th><th>До, Б</th><th>Після, Б</th><th>До / після</th><th>Стан</th><th>Результат</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p id="batchNote" role="status">Додайте один або кілька записів чи оберіть три тестові зразки.</p></article>
+</section>
+<section hidden>
+<div class="row"><h1>Голосове меню бібліотеки</h1><small>Демонстраційна бібліотека</small></div>
+<div class="grid">
+<article><h2>Аудіозапис → текст</h2><p>Локальне розпізнавання англійською мовою. До 25 МіБ і 5 хвилин на запис.</p>
+<label>Приклад запиту<select id="command"><option value="renew">Продовження книги</option><option value="hours">Графік роботи</option><option value="catalog">Пошук у каталозі</option><option value="operator">Виклик оператора</option></select></label>
+<audio id="voice" controls></audio>
+<div class="row"><label class="button alt">Свій запис ↑<input type="file" id="recording" accept="audio/*"></label><button class="button" id="recognize">Розпізнати</button></div>
+<p id="asrNote" role="status">PocketSphinx · 16 кГц · моно</p>
+<textarea id="transcript" aria-label="Транскрипція" rows="3" placeholder="Тут з’явиться розпізнаний текст"></textarea>
+<div class="row"><button id="txt">Зберегти TXT ↓</button><button id="ask">Запитати бота →</button></div>
+</article>
+<article><div class="row"><h2>Довідкова служба</h2><button id="reset">Спочатку</button></div>
+<div id="log" aria-live="polite"></div>
+<div id="topics"></div>
+<form class="row" id="chat"><input placeholder="Напишіть запит…" id="query" aria-label="Запит" maxlength="260" required><button class="button">Надіслати</button></form>
+<div class="row"><button id="mic">Мікрофон · UA</button><button id="say">Озвучити відповідь</button></div>
+<p id="speechNote">Мікрофон використовує розпізнавання браузера. Аудіо може оброблятися зовнішнім сервісом.</p>
+</article></div></section>
+<footer class="row"><span>Пивовар Станіслав &nbsp; · &nbsp; ПЗПІ-23-9</span><span>Варіант 11</span></footer>
+</main><script src="bot.js"></script><script src="ui.js"></script></html>

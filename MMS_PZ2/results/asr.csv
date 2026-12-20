@@ -1,0 +1,5 @@
+﻿sample;reference;recognized;errors;words
+hours;what time does the library open;what time does the library again;1;6
+renew;i want to renew my book;i want to renew my book;0;6
+catalog;search the catalog;search the catalog;0;3
+operator;please call the operator;please call the operator;0;4

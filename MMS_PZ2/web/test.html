@@ -1,0 +1,27 @@
+<!doctype html><html lang="uk"><meta charset="UTF-8"><title>Перевірка панорами</title><link rel="stylesheet" href="style.css">
+<main><h1>Панорама та відповіді бота</h1><article><pre id="result"></pre></article></main>
+<script src="bot.js"></script>
+<script>
+async function test(){
+  const result=document.getElementById('result');
+  for(const pos of [-1,0,1]){
+    const c=new OfflineAudioContext(2,48000,48000);
+    const src=c.createOscillator(),gain=c.createGain(),pan=c.createStereoPanner();
+    src.frequency.value=440;gain.gain.value=.45;pan.pan.value=pos;
+    src.connect(gain).connect(pan).connect(c.destination);
+    src.start();
+    const buf=await c.startRendering();
+    const rms=[0,1].map(i=>Math.sqrt(buf.getChannelData(i).reduce((s,x)=>s+x*x,0)/48000));
+    const want=pos===0?[.225,.225]:pos===1?[0,.45/Math.sqrt(2)]:[.45/Math.sqrt(2),0];
+    if(rms.some((n,i)=>Math.abs(n-want[i])>.0001))throw Error('Панорама '+pos);
+    result.textContent+='p = '+pos+'   RMS (L, R) = '+rms.map(v=>v.toFixed(4)).join(', ')+'\n';
+  }
+  const phrases=['what time does the library again','i want to renew my book','search the catalog','please call the operator','читацький квиток'];
+  phrases.forEach((s,i)=>{
+    if(reply(s)!==menu[i][2]||reply(String(i+1))!==menu[i][2])throw Error(s);
+  });
+  if(!reply('xyz').startsWith('Повторіть')||!reply('графік і каталог').startsWith('Уточніть'))throw Error('Невідомий запит');
+  result.textContent+='OK · Панорама, 5 фраз, 5 номерів, невідомий та неоднозначний запити.';
+}
+test().catch(e=>document.getElementById('result').textContent+=e);
+</script></html>
